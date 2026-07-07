@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morning</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: auto;
+    }
+
+    html {
+      font-size: 20px;
+    }
+
+    body {
+      background: #0e0f11;
+      color: #e2e4ea;
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height: 1.65;
+      padding: 20px 18px 80px;
+      max-width: 680px;
+      margin: 0 auto;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    /* ── Header ── */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 14px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid #2a2c30;
+    }
+
+    .page-title {
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #4a4d54;
+      font-family: 'Courier New', monospace;
+    }
+
+    .page-updated {
+      font-size: 0.65rem;
+      color: #4a4d54;
+      font-family: 'Courier New', monospace;
+    }
+
+    /* ── Blocks ── */
+    .block {
+      padding: 18px 0;
+      border-bottom: 1px solid #1c1e22;
+    }
+
+    .block:last-child {
+      border-bottom: none;
+    }
+
+    .block-title {
+      color: #c9a96e;
+      font-size: 0.6rem;
+      font-family: 'Courier New', monospace;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      font-weight: normal;
+    }
+
+    .friday-note {
+      color: #7eb87e;
+      font-size: 0.6rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Weather ── */
+    .weather-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 22px;
+    }
+
+    .weather-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 52px;
+    }
+
+    .wtime {
+      font-size: 0.7rem;
+      color: #7a7d88;
+      font-family: 'Courier New', monospace;
+    }
+
+    .wicon {
+      font-size: 1.8rem;
+      line-height: 1.4;
+    }
+
+    .wtemp {
+      font-size: 1rem;
+      color: #e2e4ea;
+      font-weight: bold;
+    }
+
+    /* ── Lists ── */
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul li {
+      padding: 7px 0 7px 18px;
+      border-bottom: 1px solid #17191c;
+      font-size: 1rem;
+      color: #d0d3db;
+      line-height: 1.5;
+      position: relative;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: #333539;
+    }
+
+    ul li:last-child {
+      border-bottom: none;
+    }
+
+    /* ── Links ── */
+    a {
+      color: #d0d3db;
+      text-decoration: none;
+    }
+
+    a:active {
+      color: #c9a96e;
+    }
+
+    /* ── News source label ── */
+    .news-source {
+      font-size: 0.65rem;
+      font-family: 'Courier New', monospace;
+      color: #888b96;
+      letter-spacing: 0.08em;
+      margin-right: 5px;
+      white-space: nowrap;
+    }
+
+    /* ── Reddit subreddit label ── */
+    .reddit-sub {
+      font-size: 0.65rem;
+      font-family: 'Courier New', monospace;
+      color: #888b96;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin: 10px 0 5px;
+    }
+
+    .reddit-sub:first-of-type {
+      margin-top: 0;
+    }
+
+    /* ── Paragraph text (Iran, Almanac) ── */
+    p {
+      font-size: 1rem;
+      color: #c8cbd4;
+      line-height: 1.75;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    /* ── Market section headers ── */
+    strong {
+      color: #c9a96e;
+      font-size: 0.65rem;
+      font-family: 'Courier New', monospace;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: normal;
+      display: block;
+      margin: 12px 0 5px;
+    }
+
+    strong:first-child {
+      margin-top: 0;
+    }
+
+    /* ── Market trend labels ── */
+    .market-label {
+      font-size: 0.7rem;
+      font-family: 'Courier New', monospace;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin: 12px 0 5px;
+    }
+
+    .market-label:first-of-type { margin-top: 0; }
+    .green-label  { color: #7eb87e; }
+    .red-label    { color: #c06060; }
+    .yellow-label { color: #c9a96e; }
+
+    /* ── Stale placeholder ── */
+    .stale {
+      color: #3a3d44;
+      font-style: italic;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-header">
+    <span class="page-title">Morning</span>
+    <span class="page-updated">Updated <?= updated ?></span>
+  </div>
+
+  <div class="block"><?!= weather ?></div>
+  <div class="block"><?!= news ?></div>
+  <div class="block"><?!= iran ?></div>
+  <div class="block"><?!= bears ?></div>
+  <div class="block"><?!= almanac ?></div>
+  <div class="block"><?!= market ?></div>
+
+  <!-- New Whole Foods section -->
+  <div class="block"><?!= wholeFoods ?></div>
+
+  <div class="block"><?!= reddit ?></div>
+
+</body>
+</html>
